@@ -52,7 +52,7 @@
       .order("created_at", { ascending: false });
     if (error) {
       console.error("Jotdown could not load cloud notes:", error);
-      toast("Couldn't load cloud notes. Check your Supabase table and policies.");
+      toast("Cloud load error: " + error.message);
       return;
     }
     notes = (data || []).map(fromRow);
