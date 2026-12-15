@@ -79,6 +79,7 @@ let toastTimer;function toast(msg){let el=document.getElementById('toast');el.te
 function init(){let d=new Date();document.getElementById('todayLabel').textContent=d.toLocaleDateString([],{weekday:'long',month:'long',day:'numeric'}).toUpperCase();let h=d.getHours();document.getElementById('greeting').textContent=h<12?'Good morning.':h<18?'Good afternoon.':'Good evening.';let p=prefs();if(p.theme)setTheme(p.theme,false);if(p.font==='serif')document.body.classList.add('serif');if(p.density==='compact')document.body.classList.add('compact');render()}
 init();
 </script>
+<script src="./cloud.js"></script>
 <script>if ("serviceWorker" in navigator) { window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(console.error)); }</script>
 </body>
 </html>
