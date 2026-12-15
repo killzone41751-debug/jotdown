@@ -1,4 +1,4 @@
-const CACHE = 'jotdown-shell-v1';
+const CACHE = 'jotdown-shell-v2';
 const CORE = ['./', './index.html', './manifest.webmanifest', './icons/jotdown-192.png', './icons/jotdown-512.png'];
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(CORE)));
