@@ -1,0 +1,25 @@
+{
+  "id": "/",
+  "name": "Jotdown \u2014 Your personal brain",
+  "short_name": "Jotdown",
+  "description": "A private space for your notes, ideas, lists, and reminders.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#090909",
+  "theme_color": "#090909",
+  "icons": [
+    {
+      "src": "icons/jotdown-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/jotdown-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
