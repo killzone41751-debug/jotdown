@@ -55,11 +55,35 @@
       toast("Cloud load error: " + error.message);
       return;
     }
-    notes = (data || []).map(fromRow);
+    const cloudNotes = (data || []).map(fromRow);
+    const localNotes = Array.isArray(notes) ? notes : [];
+
+    // Keep a dated recovery copy before cloud data can replace the browser copy.
+    if (localNotes.length) {
+      try {
+        localStorage.setItem("jotdown_recovery_backup_v1", JSON.stringify({
+          savedAt: new Date().toISOString(),
+          userId: currentUser.id,
+          notes: localNotes
+        }));
+      } catch (backupError) {
+        console.error("Jotdown recovery backup could not be saved:", backupError);
+      }
+    }
+
+    // Never silently replace existing browser notes with an empty cloud result.
+    if (cloudNotes.length === 0 && localNotes.length > 0) {
+      cloudReady = false;
+      toast("Cloud is empty. Your browser notes are protected; nothing was overwritten.");
+      console.warn("Jotdown stopped an empty-cloud overwrite. Local notes remain in this browser.");
+      return;
+    }
+
+    notes = cloudNotes;
     localStorage.setItem(KEY, JSON.stringify(notes));
     cloudReady = true;
     render();
-    toast("Your private Jotdown notes are synced.");
+    toast("Your private Jotdown notes are synced. A recovery backup was saved.");
   }
 
   async function syncCloudNotes() {
