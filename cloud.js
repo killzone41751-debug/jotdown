@@ -97,7 +97,7 @@
     }
     const { error } = await client.auth.signInWithOAuth({
       provider: "google",
-      options: { redirectTo: window.location.href }
+      options: { redirectTo: "https://killzone41751-debug.github.io/jotdown/" }
     });
     if (error) {
       console.error("Google sign-in failed:", error);
